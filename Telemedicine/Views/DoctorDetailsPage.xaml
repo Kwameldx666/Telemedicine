@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Telemedicine.Views.DoctorDetailsPage"
+             xmlns:vm="clr-namespace:Telemedicine.ViewModels"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+    
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Зеленый хедер -->
+        <Grid Grid.Row="0" 
+              BackgroundColor="#00E676" 
+              HeightRequest="50"
+              RowDefinitions="44,*"
+              ColumnDefinitions="60,*,60">
+
+            <!-- Кнопка назад -->
+            <Button Grid.Row="0" Grid.Column="0"
+                    Text="←"
+                    TextColor="White"
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    Command="{Binding GoBackCommand}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+            <!-- Заголовок Doctor Details -->
+            <Label Grid.Row="0" Grid.Column="1"
+                   Text="Doctor Details" 
+                   TextColor="White" 
+                   FontSize="22" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center"/>
+
+            <!-- Три точки -->
+            <StackLayout Grid.Row="0" Grid.Column="2" 
+                        Orientation="Horizontal" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center">
+                <StackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ShowHeaderMenuCommand}" />
+                </StackLayout.GestureRecognizers>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+            </StackLayout>
+        </Grid>
+
+        <!-- Основной контент -->
+        <Grid Grid.Row="1">
+            <ScrollView Padding="0,20,0,120">
+                <StackLayout Spacing="0">
+
+                    <!-- Информация о докторе -->
+                    <Frame BackgroundColor="White"
+                           CornerRadius="0"
+                           Padding="20"
+                           HasShadow="False"
+                           Margin="0">
+
+                        <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                            <!-- Фото доктора -->
+                            <Frame Grid.Column="0" Grid.RowSpan="4"
+                                   HeightRequest="80"
+                                   WidthRequest="80"
+                                   CornerRadius="40"
+                                   Padding="0"
+                                   BackgroundColor="LightGray"
+                                   VerticalOptions="Start"
+                                   Margin="0,0,20,0">
+                                <Image Source="{Binding SelectedPhotoDoctor}"
+                                       Aspect="AspectFill"
+                                       HeightRequest="80"
+                                       WidthRequest="80"/>
+                            </Frame>
+
+                            <!-- Имя доктора -->
+                            <Label Grid.Column="1" Grid.Row="0"
+                                   Text="{Binding SelectedDoctor.FullName}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#333333"
+                                   Margin="0,0,0,5"/>
+
+                            <!-- Специальность -->
+                            <Label Grid.Column="1" Grid.Row="1"
+                                   Text="{Binding SelectedDoctor.Specs}"
+                                   FontSize="16"
+                                   TextColor="#00E676"
+                                   FontAttributes="Italic"
+                                   Margin="0,0,0,10"/>
+
+                            <!-- Звёзды и рейтинг -->
+                            <StackLayout Grid.Column="1" Grid.Row="2" 
+                                        Orientation="Horizontal"
+                                        Margin="0,0,0,0">
+                                <Label Text="⭐" FontSize="20"/>
+                                <Label Text="⭐" FontSize="20"/>
+                                <Label Text="⭐" FontSize="20"/>
+                                <Label Text="⭐" FontSize="20"/>
+                                <Label Text="⭐" FontSize="20"/>
+                                <Label Text="{Binding SelectedDoctor.Stars}" 
+                                       FontSize="18" 
+                                       TextColor="Gray"
+                                       Margin="10,0,0,0"
+                                       VerticalOptions="Center"/>
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Short Description -->
+                    <StackLayout BackgroundColor="White" Padding="20,0,20,20">
+                        <Label Text="Short Description"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#333333"
+                               Margin="0,0,0,15"/>
+
+                        <Label Text="{Binding SelectedDoctor.About}"
+                               FontSize="16"
+                               TextColor="Gray"
+                               LineHeight="1.4"/>
+                    </StackLayout>
+
+                    <!-- Location Section -->
+                    <StackLayout BackgroundColor="White" Padding="20" Margin="0,10,0,0">
+                        <Label Text="Location"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#333333"
+                               Margin="0,0,0,10"/>
+
+                        <StackLayout Orientation="Horizontal" Margin="0,0,0,15">
+                            <Label Text="📍" 
+                                   FontSize="16" 
+                                   VerticalOptions="Center"/>
+                            <Label Text="{Binding SelectedDoctor.Address}"
+                                   FontSize="16"
+                                   TextColor="Gray"
+                                   VerticalOptions="Center"/>
+                        </StackLayout>
+
+                        <!-- Карта (заглушка) -->
+                        <Frame BackgroundColor="#E8E8E8"
+                               CornerRadius="10"
+                               HeightRequest="200"
+                               Padding="0"
+                               HasShadow="True">
+                            <Grid>
+                                <!-- Фон карты -->
+                                <Image Source="map_placeholder.png" 
+                                       Aspect="AspectFill"
+                                       Opacity="0.7"/>
+
+                                <!-- Зелёная точка на карте -->
+                                <Grid HorizontalOptions="Center" 
+                                      VerticalOptions="Center">
+                                    <!-- Внешний круг -->
+                                    <Ellipse Fill="#00E676" 
+                                             Opacity="0.3"
+                                             HeightRequest="60" 
+                                             WidthRequest="60"/>
+                                    <!-- Внутренний круг -->
+                                    <Ellipse Fill="#00E676" 
+                                             HeightRequest="20" 
+                                             WidthRequest="20"/>
+                                </Grid>
+
+                                <!-- Имитация названий улиц -->
+                                <Label Text="Jl. Teladan" 
+                                       FontSize="10" 
+                                       TextColor="Gray"
+                                       HorizontalOptions="Start"
+                                       VerticalOptions="Start"
+                                       Margin="20,30,0,0"/>
+                                <Label Text="Jl. Besar Gand" 
+                                       FontSize="10" 
+                                       TextColor="Gray"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Margin="0,40,20,0"/>
+                                <Label Text="Jl. Karawang" 
+                                       FontSize="10" 
+                                       TextColor="Gray"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,15,0"/>
+                            </Grid>
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </ScrollView>
+
+            <!-- Request Button (фиксированная кнопка снизу) -->
+            <Frame VerticalOptions="End"
+                   BackgroundColor="#00E676"
+                   CornerRadius="30"
+                   HeightRequest="60"
+                   Margin="20,0,20,100"
+                   Padding="0"
+                   HasShadow="True">
+                <Button Text="Request"
+                        Command="{Binding RequestAppointmentCommand}"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Bottom Tab Bar -->
+            <Grid VerticalOptions="End"
+                  BackgroundColor="White"
+                  HeightRequest="80"
+                  ColumnDefinitions="*,*,*,*,*"
+                  RowDefinitions="1,*">
+
+                <!-- Тонкая линия сверху -->
+                <BoxView Grid.Row="0" 
+                         Grid.ColumnSpan="5" 
+                         BackgroundColor="#E5E5E5" 
+                         HeightRequest="1"/>
+
+                <!-- Home Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="0"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToHomeCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="{Binding HomeTabIcon}" 
+                           HeightRequest="24" 
+                           WidthRequest="24"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Home"
+                           TextColor="{Binding HomeTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding HomeTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <!-- Notification Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="1"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToNotificationCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Grid HorizontalOptions="Center">
+                        <Image Source="{Binding NotificationTabIcon}" 
+                               HeightRequest="24" 
+                               WidthRequest="24"/>
+                        <!-- Красная точка уведомления -->
+                        <Ellipse Fill="#FF4444" 
+                                 HeightRequest="6" 
+                                 WidthRequest="6" 
+                                 HorizontalOptions="End"
+                                 VerticalOptions="Start"
+                                 Margin="0,-2,-2,0"
+                                 IsVisible="{Binding HasNotification}"/>
+                    </Grid>
+                    <Label Text="Notification"
+                           TextColor="{Binding NotificationTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding NotificationTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <!-- Schedule Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="3"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToScheduleCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="{Binding ScheduleTabIcon}" 
+                           HeightRequest="24" 
+                           WidthRequest="24"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Schedule"
+                           TextColor="{Binding ScheduleTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding ScheduleTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <!-- Profile Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="4"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToProfileCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="{Binding ProfileTabIcon}" 
+                           HeightRequest="24" 
+                           WidthRequest="24"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Profile"
+                           TextColor="{Binding ProfileTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding ProfileTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+            </Grid>
+
+            <!-- Центральная зеленая кнопка -->
+            <Grid VerticalOptions="End" 
+                  HorizontalOptions="Center"
+                  Margin="0,0,0,10">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ShowAddMenuCommand}" />
+                </Grid.GestureRecognizers>
+                <Ellipse Fill="#00E676" 
+                         HeightRequest="80" 
+                         WidthRequest="80"
+                         Stroke="White"
+                         StrokeThickness="3"/>
+                <Label Text="+" 
+                       FontSize="28" 
+                       TextColor="White" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

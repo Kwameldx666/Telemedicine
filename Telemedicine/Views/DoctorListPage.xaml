@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Telemedicine.Views.DoctorListPage"
+             xmlns:vm="clr-namespace:Telemedicine.ViewModels"
+             xmlns:models="clr-namespace:Telemedicine.Domain.Models;assembly=Telemedicine.Domain"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.BindingContext>
+        <vm:DoctorListViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Зеленый хедер -->
+        <Grid Grid.Row="0" 
+              BackgroundColor="#00E676" 
+              HeightRequest="50"
+              RowDefinitions="44,*"
+              ColumnDefinitions="60,*,60">
+
+            <!-- Кнопка назад -->
+            <Button Grid.Row="0" Grid.Column="0"
+                    Text="←"
+                    TextColor="White"
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    Command="{Binding GoBackCommand}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+            <!-- Заголовок Doctor List -->
+            <Label Grid.Row="0" Grid.Column="1"
+                   Text="Doctor List" 
+                   TextColor="White" 
+                   FontSize="22" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center"/>
+
+            <!-- Три точки -->
+            <StackLayout Grid.Row="0" Grid.Column="2" 
+                        Orientation="Horizontal" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center">
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+            </StackLayout>
+        </Grid>
+
+        <!-- Основной контент -->
+        <Grid Grid.Row="1">
+            <!-- Список докторов -->
+            <ScrollView Padding="0,20,0,100">
+                <CollectionView ItemsSource="{Binding Doctors}"
+                               BackgroundColor="Transparent">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Doctor">
+                            <Grid Padding="20,10">
+                                <!-- Карточка доктора -->
+                                <Frame BackgroundColor="White"
+                                       CornerRadius="15"
+                                       Padding="20"
+                                       HasShadow="True"
+                                       Margin="0,5">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DoctorListViewModel}}, Path=SelectDoctorCommand}"
+                                                              CommandParameter="{Binding .}"/>
+                                    </Frame.GestureRecognizers>
+
+                                    <Grid ColumnDefinitions="80,*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                                        <!-- Фото доктора -->
+                                        <Frame Grid.Column="0" Grid.RowSpan="3"
+                                               HeightRequest="70"
+                                               WidthRequest="70"
+                                               CornerRadius="35"
+                                               Padding="0"
+                                               BackgroundColor="LightGray"
+                                               VerticalOptions="Start"
+                                               Margin="0,0,15,0">
+                                            <Image Source="{Binding Photo}"
+                                                   Aspect="AspectFill"
+                                                   HeightRequest="70"
+                                                   WidthRequest="70"/>
+                                        </Frame>
+
+                                        <!-- Имя доктора и рейтинг -->
+                                        <Grid Grid.Column="1" Grid.Row="0" 
+                                              ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding FullName}"
+                                                   FontSize="18"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#333333"
+                                                   VerticalOptions="Center"/>
+
+                                            <!-- Рейтинг -->
+                                            <StackLayout Grid.Column="1" 
+                                                        Orientation="Horizontal" 
+                                                        VerticalOptions="Center">
+                                                <Label Text="⭐" 
+                                                       FontSize="16" 
+                                                       VerticalOptions="Center"/>
+                                                <Label Text="{Binding Stars}" 
+                                                       FontSize="16" 
+                                                       TextColor="Gray"
+                                                       VerticalOptions="Center"/>
+                                            </StackLayout>
+                                        </Grid>
+
+                                        <!-- Специальность -->
+                                        <Label Grid.Column="1" Grid.Row="1"
+                                               Text="{Binding Specs}"
+                                               FontSize="14"
+                                               TextColor="#00E676"
+                                               FontAttributes="Italic"
+                                               Margin="0,5,0,0"/>
+
+                                        <!-- Локация -->
+                                        <StackLayout Grid.Column="1" Grid.Row="2" 
+                                                    Orientation="Horizontal"
+                                                    Margin="0,5,0,0">
+                                            <Label Text="📍" 
+                                                   FontSize="14" 
+                                                   VerticalOptions="Center"/>
+                                            <Label Text="{Binding Address}"
+                                                   FontSize="14"
+                                                   TextColor="Gray"
+                                                   VerticalOptions="Center"/>
+                                        </StackLayout>
+                                    </Grid>
+                                </Frame>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </ScrollView>
+
+            <!-- Bottom Tab Bar (упрощенная версия) -->
+            <Grid VerticalOptions="End"
+                  BackgroundColor="White"
+                  HeightRequest="80"
+                  ColumnDefinitions="*,*,*,*,*"
+                  RowDefinitions="1,*">
+
+                <!-- Тонкая линия сверху -->
+                <BoxView Grid.Row="0" 
+                         Grid.ColumnSpan="5" 
+                         BackgroundColor="#E5E5E5" 
+                         HeightRequest="1"/>
+
+                <!-- Home Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="0"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToHomeCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="{Binding HomeTabIcon}" 
+                           HeightRequest="24" 
+                           WidthRequest="24"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Home"
+                           TextColor="{Binding HomeTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding HomeTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <!-- Notification Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="1"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToNotificationCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Grid HorizontalOptions="Center">
+                        <Image Source="{Binding NotificationTabIcon}" 
+                               HeightRequest="24" 
+                               WidthRequest="24"/>
+                        <Ellipse Fill="#FF4444" 
+                                 HeightRequest="6" 
+                                 WidthRequest="6" 
+                                 HorizontalOptions="End"
+                                 VerticalOptions="Start"
+                                 Margin="0,-2,-2,0"
+                                 IsVisible="{Binding HasNotification}"/>
+                    </Grid>
+                    <Label Text="Notification"
+                           TextColor="{Binding NotificationTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding NotificationTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <!-- Schedule Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="3"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToScheduleCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="{Binding ScheduleTabIcon}" 
+                           HeightRequest="24" 
+                           WidthRequest="24"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Schedule"
+                           TextColor="{Binding ScheduleTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding ScheduleTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <!-- Profile Tab -->
+                <StackLayout Grid.Row="1" Grid.Column="4"
+                            Spacing="5"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToProfileCommand}" />
+                    </StackLayout.GestureRecognizers>
+                    <Image Source="{Binding ProfileTabIcon}" 
+                           HeightRequest="24" 
+                           WidthRequest="24"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Profile"
+                           TextColor="{Binding ProfileTabColor}"
+                           FontSize="11"
+                           FontAttributes="{Binding ProfileTabFontAttributes}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+            </Grid>
+
+            <!-- Центральная зеленая кнопка -->
+            <Grid VerticalOptions="End" 
+                  HorizontalOptions="Center"
+                  Margin="0,0,0,10">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ShowAddMenuCommand}" />
+                </Grid.GestureRecognizers>
+                <Ellipse Fill="#00E676" 
+                         HeightRequest="80" 
+                         WidthRequest="80"
+                         Stroke="White"
+                         StrokeThickness="3"/>
+                <Label Text="+" 
+                       FontSize="28" 
+                       TextColor="White" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

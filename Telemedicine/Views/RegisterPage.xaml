@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:Telemedicine.ViewModels"
+             xmlns:local="clr-namespace:Telemedicine.Converters"
+             x:DataType="viewModels:RegisterViewModel"
+             x:Class="Telemedicine.Views.RegisterPage"
+             BackgroundColor="#F8F9FA"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Зеленый хедер -->
+        <Grid Grid.Row="0" 
+              BackgroundColor="#00E676" 
+              HeightRequest="50"
+              RowDefinitions="44,*"
+              ColumnDefinitions="60,*,60">
+
+            <!-- Кнопка назад -->
+            <Button Grid.Row="0" Grid.Column="0"
+                    Text="←"
+                    TextColor="White"
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    Command="{Binding GoBackCommand}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+            <!-- Заголовок Register -->
+            <Label Grid.Row="0" Grid.Column="1"
+                   Text="Create Profile" 
+                   TextColor="White" 
+                   FontSize="22" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center"/>
+
+            <!-- Три точки (меню) -->
+            <StackLayout Grid.Row="0" Grid.Column="2" 
+                        Orientation="Horizontal" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center">
+                <StackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ShowMenuCommand}" />
+                </StackLayout.GestureRecognizers>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+                <Ellipse Fill="White" HeightRequest="4" WidthRequest="4" Margin="2,0"/>
+            </StackLayout>
+        </Grid>
+
+        <!-- Основной контент с прокруткой -->
+        <ScrollView Grid.Row="1" Padding="25,30,25,20">
+            <StackLayout Spacing="25">
+
+                <!-- Секция добавления фото -->
+                <StackLayout Spacing="15">
+                    <Label Text="Profile Photo"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           HorizontalOptions="Center"/>
+
+                    <Frame HeightRequest="140"
+                           WidthRequest="140"
+                           CornerRadius="70"
+                           Padding="0"
+                           BackgroundColor="White"
+                           BorderColor="#E0E0E0"
+                           HasShadow="True"
+                           HorizontalOptions="Center">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectPhotoCommand}" />
+                        </Frame.GestureRecognizers>
+
+                        <Grid>
+                            <Ellipse Stroke="#CCCCCC"
+                                 StrokeThickness="2"
+                                 StrokeDashArray="8,4"
+                                 HeightRequest="130"
+                                 WidthRequest="130"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"/>
+                            <Image Source="{Binding SelectedPhotoSource}"
+                                   HeightRequest="130"
+                                   WidthRequest="130"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Aspect="AspectFill">
+                                <Image.Clip>
+                                    <EllipseGeometry 
+                                        Center="65,65" 
+                                        RadiusX="65" 
+                                        RadiusY="65"/>
+                                </Image.Clip>
+                            </Image>
+                        </Grid>
+                    </Frame>
+                </StackLayout>
+
+                <!-- Форма регистрации -->
+                <StackLayout Spacing="20">
+
+                    <!-- Full Name -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Full Name" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Entry Placeholder="Enter your full name" 
+                                   Text="{Binding FullName}" 
+                                   PlaceholderColor="#999999" 
+                                   TextColor="#333333" 
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                        <Label Text="{Binding FullNameError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding FullNameError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Username -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Username" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Entry Placeholder="Enter your username" 
+                                   Text="{Binding Username}" 
+                                   PlaceholderColor="#999999" 
+                                   TextColor="#333333" 
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                        <Label Text="{Binding UsernameError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding UsernameError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Birthday -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Date of Birth" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Grid.Column="0"
+                                       Placeholder="yyyy-MM-dd"
+                                       Text="{Binding Birthday}" 
+                                       PlaceholderColor="#999999" 
+                                       TextColor="#333333" 
+                                       FontSize="16"
+                                       Keyboard="Numeric" 
+                                       BackgroundColor="Transparent"/>
+                                <Label Grid.Column="1"
+                                       Text="📅" 
+                                       FontSize="18"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,5,0"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding BirthdayError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding BirthdayError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Email -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Email Address" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Grid.Column="0"
+                                       Placeholder="example@email.com" 
+                                       Text="{Binding Email}" 
+                                       PlaceholderColor="#999999" 
+                                       TextColor="#333333" 
+                                       FontSize="16"
+                                       Keyboard="Email" 
+                                       BackgroundColor="Transparent"/>
+                                <Label Grid.Column="1"
+                                       Text="✉️" 
+                                       FontSize="16"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,5,0"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding EmailError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding EmailError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Phone Number -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Phone Number" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Grid.Column="0"
+                                       Placeholder="+1 (555) 123-4567" 
+                                       Text="{Binding PhoneNumber}" 
+                                       PlaceholderColor="#999999" 
+                                       TextColor="#333333" 
+                                       FontSize="16"
+                                       Keyboard="Telephone" 
+                                       BackgroundColor="Transparent"/>
+                                <Label Grid.Column="1"
+                                       Text="📱" 
+                                       FontSize="16"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,5,0"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding PhoneError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding PhoneError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Address -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Address" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Entry Placeholder="Enter your address" 
+                                   Text="{Binding Address}" 
+                                   PlaceholderColor="#999999" 
+                                   TextColor="#333333" 
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                        <Label Text="{Binding AddressError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding AddressError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Location -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Location" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Grid.Column="0"
+                                       Placeholder="City, Country" 
+                                       Text="{Binding Location}" 
+                                       PlaceholderColor="#999999" 
+                                       TextColor="#333333" 
+                                       FontSize="16"
+                                       BackgroundColor="Transparent"/>
+                                <Label Grid.Column="1"
+                                       Text="📍" 
+                                       FontSize="16"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,5,0"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding LocationError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding LocationError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Password -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Password" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Grid.Column="0"
+                                       Placeholder="Enter your password" 
+                                       Text="{Binding Password}" 
+                                       PlaceholderColor="#999999" 
+                                       TextColor="#333333" 
+                                       FontSize="16"
+                                       IsPassword="True"
+                                       BackgroundColor="Transparent"/>
+                                <Label Grid.Column="1"
+                                       Text="🔒" 
+                                       FontSize="16"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,5,0"/>
+                            </Grid>
+                        </Frame>
+                        <Label Text="{Binding PasswordError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding PasswordError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                    <!-- Confirm Password -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Confirm Password" 
+                               FontSize="16"
+                               FontAttributes="Bold" 
+                               TextColor="#333333"/>
+                        <Frame BackgroundColor="White"
+                               BorderColor="#E5E5E5"
+                               CornerRadius="12"
+                               Padding="15,0"
+                               HeightRequest="50"
+                               HasShadow="False">
+                            <Entry Placeholder="Repeat your password" 
+                                   Text="{Binding ConfirmPassword}" 
+                                   PlaceholderColor="#999999" 
+                                   TextColor="#333333" 
+                                   FontSize="16"
+                                   IsPassword="True"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                        <Label Text="{Binding ConfirmPasswordError}"
+                               FontSize="12"
+                               TextColor="Red"
+                               IsVisible="{Binding ConfirmPasswordError, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackLayout>
+
+                </StackLayout>
+
+                <!-- Дополнительный отступ -->
+                <BoxView HeightRequest="20" Color="Transparent"/>
+
+                <!-- Кнопка Next -->
+                <Frame BackgroundColor="#00E676"
+                       CornerRadius="25"
+                       HeightRequest="60"
+                       Padding="0"
+                       HasShadow="True"
+                       Margin="0,10,0,30">
+                    <Button Text="Create Profile"
+                            Command="{Binding NextCommand}"
+                            TextColor="White"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            BackgroundColor="Transparent"/>
+                </Frame>
+
+                <!-- Дополнительная информация -->
+                <StackLayout Spacing="5" Margin="0,0,0,20">
+                    <Label Text="By creating an account, you agree to our"
+                           FontSize="12"
+                           TextColor="#666666"
+                           HorizontalOptions="Center"/>
+                    <StackLayout Orientation="Horizontal" 
+                                HorizontalOptions="Center">
+                        <Label Text="Terms of Service" 
+                               FontSize="12"
+                               TextColor="#00E676"
+                               FontAttributes="Bold">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowTermsCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Text=" and " 
+                               FontSize="12"
+                               TextColor="#666666"/>
+                        <Label Text="Privacy Policy" 
+                               FontSize="12"
+                               TextColor="#00E676"
+                               FontAttributes="Bold">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowPrivacyCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </StackLayout>
+                </StackLayout>
+
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

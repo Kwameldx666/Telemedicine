@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:viewModels="clr-namespace:Telemedicine.ViewModels"
+                 x:Class="Telemedicine.Views.Auth.LoginPage"
+                 Shell.NavBarIsVisible="False">
+
+
+        <!-- Раскомментируйте, когда добавите картинку узора в Resources/Images -->
+       <ContentPage.BackgroundImageSource>
+            <FileImageSource File="background_pattern.jpg" />
+        </ContentPage.BackgroundImageSource>
+
+        <Grid RowDefinitions="*, Auto, *" 
+              ColumnDefinitions="*"
+              Padding="20,0">
+
+            <!-- Логотип "Telemedicine" -->
+            <Label Grid.Row="0" Grid.Column="0"
+                   Text="Telemedicine"
+                   TextColor="White"
+                   CharacterSpacing="1"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+            <!-- Форма входа -->
+            <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="20">
+
+                <!-- Поле Email -->
+                <Border Stroke="White" StrokeThickness="1" BackgroundColor="Transparent" HeightRequest="50">
+                    <Border.StrokeShape>
+                        <!-- ИЗМЕНЕНИЕ: Уменьшаем радиус скругления -->
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto, *" >
+                        <Image Source="user_icon.png" WidthRequest="20" HeightRequest="20" Margin="15,0" VerticalOptions="Center"/>
+                        <Entry Grid.Column="1" VerticalOptions="Center"
+                               Placeholder="Email Adress" PlaceholderColor="White"
+                               TextColor="White" Keyboard="Email"
+                               Text="{Binding Email}"/>
+                    </Grid>
+                </Border>
+            <Label Text="{Binding EmailError}"
+                FontSize="12"
+                TextColor="Red"
+                IsVisible="{Binding EmailError, Converter={StaticResource StringNotEmptyConverter}}"/>   
+            <!-- Поле Password -->
+                <Border Stroke="White" StrokeThickness="1" BackgroundColor="Transparent" HeightRequest="50">
+                    <Border.StrokeShape>
+                        <!-- ИЗМЕНЕНИЕ: Уменьшаем радиус скругления -->
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Image Source="lock_icon.png" WidthRequest="20" HeightRequest="20" Margin="15,0" VerticalOptions="Center"/>
+                        <Entry Grid.Column="1" VerticalOptions="Center"
+                               Placeholder="Password" PlaceholderColor="White"
+                               IsPassword="True" TextColor="White"
+                               Text="{Binding Password}"/>
+                    </Grid>
+                </Border>
+            <Label Text="{Binding PasswordError}"
+                FontSize="12"
+                TextColor="Red"
+                IsVisible="{Binding PasswordError, Converter={StaticResource StringNotEmptyConverter}}"/>
+            <!-- Кнопка Login -->
+                <Button Text="Login"
+                        BackgroundColor="White"
+                        TextColor="#19D371"
+                        FontAttributes="Bold"
+                        HeightRequest="55"
+                        CornerRadius="27"
+                        Command="{Binding LoginCommand}"
+                        Margin="0,20,0,20"/>
+
+                <!-- Кнопка Signup -->
+                <Button Text="SIGNUP"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"
+                        Command="{Binding GoToSignUpCommand}" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ContentPage>

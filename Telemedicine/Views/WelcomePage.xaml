@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:Telemedicine.ViewModels"
+             x:DataType="viewModels:WelcomeViewModel"
+             x:Class="Telemedicine.Views.Auth.WelcomePage"
+             Shell.NavBarIsVisible="False">
+
+    <!-- Фон (сплошной цвет + узор) -->
+ 
+    <ContentPage.BackgroundImageSource>
+        <FileImageSource File="background_pattern.jpg" />
+    </ContentPage.BackgroundImageSource>
+
+    <!-- Основной макет для центрирования контента -->
+    <Grid RowDefinitions="*, Auto, Auto" Padding="30, 20">
+
+        <!-- Верхняя часть с текстом -->
+        <VerticalStackLayout Grid.Row="0" 
+                             VerticalOptions="Center" 
+                             Spacing="20">
+            <Label 
+                Text="Welcome"
+                TextColor="White"
+                FontSize="30"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label 
+                Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, t. Ut enim ad veniam, quis nostrud exercitation ullamco"
+                TextColor="White"
+                FontSize="16"
+                HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Средняя часть с кнопками входа/регистрации -->
+        <VerticalStackLayout Grid.Row="1" 
+                             Spacing="20" 
+                             VerticalOptions="End"
+                             Margin="0,0,0,40">
+            <!-- Кнопка Sign Up (с заливкой) -->
+            <Button 
+                Text="Sign Up"
+                BackgroundColor="White"
+                TextColor="#19D371"
+                FontAttributes="Bold"
+                HeightRequest="55"
+                CornerRadius="27"
+                Command="{Binding GoToSignUpCommand}" />
+
+            <!-- Кнопка Login (с обводкой) -->
+            <Button 
+                Text="Login"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                BorderColor="White"
+                BorderWidth="1"
+                FontAttributes="Bold"
+                HeightRequest="55"
+                CornerRadius="27"
+                Command="{Binding GoToLoginCommand}" />
+        </VerticalStackLayout>
+
+        <!-- Нижняя часть с кнопкой Urgent -->
+        <Button Grid.Row="2"
+                Text="URGENT"
+                TextColor="White"
+                FontAttributes="Bold"
+                BackgroundColor="Transparent"
+                VerticalOptions="End"
+                Command="{Binding UrgentCommand}" />
+    </Grid>
+</ContentPage>
